@@ -66,7 +66,8 @@ export function UsersPage() {
                       stroke={s.color}
                       strokeDasharray={s.dash}
                       strokeWidth={2}
-                      dot={false}
+                      // One day is a single point with no line to draw, so show it as a dot.
+                      dot={data.trend.length === 1}
                       isAnimationActive={false}
                     />
                   ))}

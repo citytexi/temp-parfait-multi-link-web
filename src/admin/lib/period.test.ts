@@ -25,10 +25,14 @@ describe('resolveRanges', () => {
       endDate: '2026-02-28',
     })
   })
-  it('resolves 28d and 90d', () => {
-    expect(resolveRanges({ kind: 'preset', preset: '28d' }, '2026-09-29').days).toBe(28)
-    const r = resolveRanges({ kind: 'preset', preset: '90d' }, '2026-09-29')
-    expect(r.days).toBe(90)
+  it('resolves 3d and 28d', () => {
+    expect(resolveRanges({ kind: 'preset', preset: '3d' }, '2026-09-29')).toEqual({
+      current: { startDate: '2026-09-26', endDate: '2026-09-28' },
+      previous: { startDate: '2026-09-23', endDate: '2026-09-25' },
+      days: 3,
+    })
+    const r = resolveRanges({ kind: 'preset', preset: '28d' }, '2026-09-29')
+    expect(r.days).toBe(28)
     expect(r.current.endDate).toBe('2026-09-28')
   })
   it('resolves custom with previous of same length', () => {
@@ -63,7 +67,7 @@ describe('periodLabel', () => {
   it('labels presets and custom', () => {
     expect(periodLabel(p7)).toBe('최근 7일')
     expect(periodLabel({ kind: 'preset', preset: '28d' })).toBe('최근 28일')
-    expect(periodLabel({ kind: 'preset', preset: '90d' })).toBe('최근 90일')
+    expect(periodLabel({ kind: 'preset', preset: '3d' })).toBe('최근 3일')
     expect(periodLabel(custom('2026-09-01', '2026-09-28'))).toBe('2026.09.01 ~ 2026.09.28')
   })
 })

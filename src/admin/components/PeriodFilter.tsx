@@ -2,9 +2,9 @@ import { useId } from 'react'
 import { resolveRanges, type Period, type PresetId } from '../lib/period'
 
 const PRESETS: readonly { id: PresetId; label: string }[] = [
+  { id: '3d', label: '최근 3일' },
   { id: '7d', label: '최근 7일' },
   { id: '28d', label: '최근 28일' },
-  { id: '90d', label: '최근 90일' },
 ]
 
 type PeriodFilterProps = {

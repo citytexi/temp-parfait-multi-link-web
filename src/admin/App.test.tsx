@@ -181,8 +181,8 @@ describe('Signed-in shell', () => {
     expect(pushSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=retention&period=28d')
     expect(within(nav).getByRole('button', { name: '다시 찾아온 사람' })).toHaveAttribute('aria-current', 'page')
 
-    await userEvent.click(screen.getByRole('button', { name: '최근 90일' }))
-    expect(replaceSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=retention&period=90d')
+    await userEvent.click(screen.getByRole('button', { name: '최근 3일' }))
+    expect(replaceSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=retention&period=3d')
   })
 
   it('lists all six menus', () => {

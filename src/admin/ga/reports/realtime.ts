@@ -1,12 +1,13 @@
 import type { RunRealtimeReportRequest, RunReportResponse } from '../types'
-import { toRows } from './common'
+import { APP_ONLY, toRows } from './common'
 
 export function buildRealtimeRequests(): RunRealtimeReportRequest[] {
   return [
-    { metrics: [{ name: 'activeUsers' }] },
+    { metrics: [{ name: 'activeUsers' }], dimensionFilter: APP_ONLY },
     {
       dimensions: [{ name: 'minutesAgo' }],
       metrics: [{ name: 'activeUsers' }],
+      dimensionFilter: APP_ONLY,
       minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }],
     },
   ]

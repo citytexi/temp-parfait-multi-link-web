@@ -16,9 +16,11 @@ const TREND_TITLE = '날짜별 앱을 쓴 사람'
 
 // Told apart by line style and the legend as well as hue, never color alone.
 const SERIES = [
-  { key: 'activeUsers', name: '전체', color: 'var(--adm-accent)', dash: undefined },
   { key: 'android', name: 'Android', color: 'var(--adm-series-3)', dash: '6 4' },
   { key: 'ios', name: 'iOS', color: 'var(--adm-series-2)', dash: '2 4' },
+  { key: 'web', name: 'Web', color: 'var(--adm-series-4)', dash: '10 3 2 3' },
+  { key: 'appUsers', name: '앱 사용자', color: 'var(--adm-series-5)', dash: undefined },
+  { key: 'activeUsers', name: '전체', color: 'var(--adm-accent)', dash: undefined },
 ] as const
 
 function trendLabel(trend: OverviewModel['trend']): string {
@@ -27,7 +29,7 @@ function trendLabel(trend: OverviewModel['trend']): string {
   const first = formatShortDate(trend[0].date)
   const last = formatShortDate(trend[trend.length - 1].date)
   const peak = (series: number[]) => formatNumber(Math.max(...series))
-  return `${TREND_TITLE} 선 차트. 전체, Android, iOS 선이 있어요. ${first}부터 ${last}까지 전체는 가장 많은 날 ${peak(values)}명, 가장 적은 날 ${formatNumber(Math.min(...values))}명이에요. 가장 많은 날은 Android ${peak(trend.map((t) => t.android))}명, iOS ${peak(trend.map((t) => t.ios))}명이에요.`
+  return `${TREND_TITLE} 선 차트. Android, iOS, Web, 앱 사용자, 전체 선이 있어요. ${first}부터 ${last}까지 전체는 가장 많은 날 ${peak(values)}명, 가장 적은 날 ${formatNumber(Math.min(...values))}명이에요. 가장 많은 날은 앱 사용자 ${peak(trend.map((t) => t.appUsers))}명, Android ${peak(trend.map((t) => t.android))}명, iOS ${peak(trend.map((t) => t.ios))}명, Web ${peak(trend.map((t) => t.web))}명이에요.`
 }
 
 export function OverviewPage() {
@@ -100,7 +102,8 @@ export function OverviewPage() {
                       stroke={s.color}
                       strokeDasharray={s.dash}
                       strokeWidth={2}
-                      dot={false}
+                      // One day is a single point with no line to draw, so show it as a dot.
+                      dot={data.trend.length === 1}
                       isAnimationActive={false}
                     />
                   ))}

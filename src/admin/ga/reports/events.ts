@@ -1,7 +1,7 @@
 import type { DateRange } from '../../lib/period'
 import type { RunReportRequest, RunReportResponse } from '../types'
 import { eventLabel } from '../eventLabels'
-import { compared, splitByDateRange, type Compared } from './common'
+import { APP_ONLY, compared, splitByDateRange, type Compared } from './common'
 
 export type EventItem = {
   name: string
@@ -16,6 +16,7 @@ export function buildEventsRequest(r: { current: DateRange; previous: DateRange 
     dateRanges: [r.current, r.previous],
     dimensions: [{ name: 'eventName' }],
     metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+    dimensionFilter: APP_ONLY,
     orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
     limit: 100,
   }

@@ -8,7 +8,7 @@ const lookup: MenuLookup = {
   usesPeriod: (id) => !['realtime', 'utm'].includes(id),
 }
 
-const DEFAULT: UrlState = { menu: 'overview', period: { kind: 'preset', preset: '7d' }, pageParams: {} }
+const DEFAULT: UrlState = { menu: 'overview', period: { kind: 'preset', preset: '3d' }, pageParams: {} }
 
 describe('parseUrlState', () => {
   it('defaults on empty, unknown menu or period', () => {
@@ -51,7 +51,7 @@ describe('page params', () => {
     expect(parseUrlState('?menu=utm&period=28d', lookup)).toEqual({ menu: 'utm', period: { kind: 'preset', preset: '28d' }, pageParams: {} })
   })
   it('round-trips page param values that need encoding', () => {
-    const state: UrlState = { menu: 'utm', period: { kind: 'preset', preset: '7d' }, pageParams: { url: 'https://a.b/c?x=1&y=2', name: '가을 이벤트 #1' } }
+    const state: UrlState = { menu: 'utm', period: { kind: 'preset', preset: '3d' }, pageParams: { url: 'https://a.b/c?x=1&y=2', name: '가을 이벤트 #1' } }
     expect(parseUrlState(toSearch(state, lookup), lookup)).toEqual(state)
   })
   it('takes the first value of a repeated page param', () => {

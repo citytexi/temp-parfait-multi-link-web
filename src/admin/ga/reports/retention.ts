@@ -1,6 +1,6 @@
 import type { DateRange } from '../../lib/period'
 import type { RunReportRequest, RunReportResponse } from '../types'
-import { compared, splitByDateRange, toRows, type Compared } from './common'
+import { APP_ONLY, compared, splitByDateRange, toRows, type Compared } from './common'
 
 export type RetentionCohort = { label: string; size: number; weeks: (number | null)[] }
 
@@ -32,6 +32,7 @@ export function buildRetentionRequest(today: string): RunReportRequest {
     },
     dimensions: [{ name: 'cohort' }, { name: 'cohortNthWeek' }],
     metrics: [{ name: 'cohortActiveUsers' }],
+    dimensionFilter: APP_ONLY,
   }
 }
 
@@ -46,6 +47,7 @@ export function buildEngagementRequest(r: {
       { name: 'userEngagementDuration' },
       { name: 'activeUsers' },
     ],
+    dimensionFilter: APP_ONLY,
   }
 }
 
