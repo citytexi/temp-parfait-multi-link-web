@@ -1,6 +1,6 @@
 import type { DateRange } from '../../lib/period'
 import type { RunReportRequest, RunReportResponse } from '../types'
-import { displayDim, toRows } from './common'
+import { APP_ONLY, displayDim, toRows } from './common'
 
 export type Share = { label: string; users: number; ratio: number }
 export type TechModel = { platforms: Share[]; countries: Share[]; appVersions: Share[] }
@@ -10,6 +10,7 @@ export function buildTechRequests(r: { current: DateRange }): RunReportRequest[]
     dateRanges: [r.current],
     dimensions: [{ name: dimension }],
     metrics: [{ name: 'activeUsers' }],
+    dimensionFilter: APP_ONLY,
     metricAggregations: ['TOTAL'],
     orderBys: [{ metric: { metricName: 'activeUsers' }, desc: true }],
     ...(limit === undefined ? {} : { limit }),

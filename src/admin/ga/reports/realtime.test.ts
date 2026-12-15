@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import { buildRealtimeRequests, parseRealtime } from './realtime'
 import total from './__fixtures__/realtime-total.json'
 import byMinute from './__fixtures__/realtime-by-minute.json'
@@ -6,10 +7,11 @@ import byMinute from './__fixtures__/realtime-by-minute.json'
 describe('realtime', () => {
   it('builds requests', () => {
     const [a, b] = buildRealtimeRequests()
-    expect(a).toEqual({ metrics: [{ name: 'activeUsers' }] })
+    expect(a).toEqual({ metrics: [{ name: 'activeUsers' }], dimensionFilter: APP_ONLY })
     expect(b).toEqual({
       dimensions: [{ name: 'minutesAgo' }],
       metrics: [{ name: 'activeUsers' }],
+      dimensionFilter: APP_ONLY,
       minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }],
     })
   })

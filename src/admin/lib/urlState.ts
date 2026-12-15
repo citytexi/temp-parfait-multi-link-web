@@ -6,7 +6,9 @@ export type UrlState = { menu: MenuId; period: Period; pageParams: Readonly<Reco
 
 /** Params owned by the shell; every other param belongs to the page. */
 export const RESERVED_PARAMS: readonly string[] = ['menu', 'period', 'start', 'end']
-const PRESETS: readonly PresetId[] = ['7d', '28d', '90d']
+const PRESETS: readonly PresetId[] = ['3d', '7d', '28d']
+/** The period the admin opens with when the URL names none (or an unknown one). */
+export const DEFAULT_PRESET: PresetId = '3d'
 const YMD = /^\d{4}-\d{2}-\d{2}$/
 
 function isRealDate(ymd: string): boolean {
@@ -32,7 +34,7 @@ export function parseUrlState(search: string, lookup: MenuLookup): UrlState {
   if (start && end && isRealDate(start) && isRealDate(end)) {
     return { menu, period: { kind: 'custom', start, end }, ...rest }
   }
-  const preset = PRESETS.find((p) => p === params.get('period')) ?? '7d'
+  const preset = PRESETS.find((p) => p === params.get('period')) ?? DEFAULT_PRESET
   return { menu, period: { kind: 'preset', preset }, ...rest }
 }
 

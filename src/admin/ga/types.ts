@@ -19,10 +19,15 @@ export type CohortSpec = {
   }
 }
 
+export type FilterExpression = {
+  filter: { fieldName: string; inListFilter: { values: string[]; caseSensitive?: boolean } }
+}
+
 export type RunReportRequest = {
   dateRanges?: DateRange[]
   dimensions?: { name: string }[]
   metrics?: { name: string }[]
+  dimensionFilter?: FilterExpression
   orderBys?: OrderBy[]
   limit?: number
   cohortSpec?: CohortSpec
@@ -34,6 +39,7 @@ export type RunReportRequest = {
 export type RunRealtimeReportRequest = {
   dimensions?: { name: string }[]
   metrics?: { name: string }[]
+  dimensionFilter?: FilterExpression
   minuteRanges?: { name?: string; startMinutesAgo?: number; endMinutesAgo?: number }[]
   orderBys?: OrderBy[]
   limit?: number

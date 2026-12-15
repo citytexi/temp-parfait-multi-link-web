@@ -1,6 +1,6 @@
 import type { DateRange } from '../../lib/period'
 import type { RunReportRequest, RunReportResponse } from '../types'
-import { compared, CURRENT_RANGE, displayDim, splitByDateRange, type Compared } from './common'
+import { APP_ONLY, compared, CURRENT_RANGE, displayDim, splitByDateRange, type Compared } from './common'
 
 export type ScreenItem = { name: string; views: Compared; ratio: number }
 export type ScreensModel = { total: number; items: ScreenItem[] }
@@ -10,6 +10,7 @@ export function buildScreensRequest(r: { current: DateRange; previous: DateRange
     dateRanges: [r.current, r.previous],
     dimensions: [{ name: 'unifiedScreenName' }],
     metrics: [{ name: 'screenPageViews' }],
+    dimensionFilter: APP_ONLY,
     orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
     limit: 100,
     metricAggregations: ['TOTAL'],

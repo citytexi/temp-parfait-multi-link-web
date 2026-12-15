@@ -11,7 +11,7 @@ const lookup: MenuLookup = {
   usesPeriod: (id) => !['realtime', 'utm'].includes(id),
 }
 
-const P90: Period = { kind: 'preset', preset: '90d' }
+const P3: Period = { kind: 'preset', preset: '3d' }
 const P28: Period = { kind: 'preset', preset: '28d' }
 
 function setup(url = '/admin/', strict = false) {
@@ -37,11 +37,11 @@ describe('NavProvider', () => {
   it('pushes history on a menu change and replaces on a period change', () => {
     const { result, pushSpy, replaceSpy } = setup()
     act(() => result.current.nav.setMenu('users'))
-    expect(pushSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=users&period=7d')
-    act(() => result.current.nav.setPeriod(P90))
-    expect(replaceSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=users&period=90d')
+    expect(pushSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=users&period=3d')
+    act(() => result.current.nav.setPeriod(P28))
+    expect(replaceSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=users&period=28d')
     expect(result.current.nav.menu).toBe('users')
-    expect(result.current.nav.period).toEqual(P90)
+    expect(result.current.nav.period).toEqual(P28)
   })
 
   it('does not push when the menu is unchanged', () => {
@@ -76,9 +76,9 @@ describe('NavProvider', () => {
   it('drops reserved keys from params', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const { result } = setup()
-    act(() => result.current.nav.setMenu('users', { menu: 'tech', period: '90d', q: 'x' }))
+    act(() => result.current.nav.setMenu('users', { menu: 'tech', period: '3d', q: 'x' }))
     expect(result.current.nav.menu).toBe('users')
-    expect(window.location.search).toBe('?menu=users&period=7d&q=x')
+    expect(window.location.search).toBe('?menu=users&period=3d&q=x')
     expect(warn).toHaveBeenCalled()
   })
 
@@ -106,7 +106,7 @@ describe('NavProvider', () => {
     expect(pushSpy).not.toHaveBeenCalled()
     expect(result.current.param[0]).toBe('old')
     act(() => result.current.nav.setMenu('users'))
-    expect(window.location.search).toBe('?menu=users&period=7d')
+    expect(window.location.search).toBe('?menu=users&period=3d')
   })
 
   it('ignores an unknown menu even with params', () => {
@@ -121,7 +121,7 @@ describe('NavProvider', () => {
     const { result, pushSpy } = setup('/admin/?menu=utm&q=hello')
     expect(result.current.param[0]).toBe('hello')
     act(() => result.current.nav.setMenu('events'))
-    expect(pushSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=events&period=7d')
+    expect(pushSpy).toHaveBeenLastCalledWith(null, '', '/admin/?menu=events&period=3d')
     expect(result.current.param[0]).toBeNull()
   })
 
@@ -181,7 +181,7 @@ describe('NavProvider', () => {
     const { setMenu, setPeriod } = result.current.nav
     const setQ = result.current.param[1]
     act(() => result.current.nav.setMenu('users'))
-    act(() => result.current.nav.setPeriod(P90))
+    act(() => result.current.nav.setPeriod(P3))
     act(() => result.current.param[1]('v'))
     expect(result.current.nav.setMenu).toBe(setMenu)
     expect(result.current.nav.setPeriod).toBe(setPeriod)
@@ -191,7 +191,7 @@ describe('NavProvider', () => {
   it('does not touch history when a value is unchanged', () => {
     const { result, pushSpy, replaceSpy } = setup('/admin/?menu=utm&q=a')
     replaceSpy.mockClear()
-    act(() => result.current.nav.setPeriod({ kind: 'preset', preset: '7d' }))
+    act(() => result.current.nav.setPeriod({ kind: 'preset', preset: '3d' }))
     act(() => result.current.param[1]('a'))
     act(() => result.current.nav.setMenu('utm'))
     expect(pushSpy).not.toHaveBeenCalled()

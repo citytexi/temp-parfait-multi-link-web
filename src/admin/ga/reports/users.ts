@@ -1,6 +1,6 @@
 import type { DateRange } from '../../lib/period'
 import type { RunReportRequest, RunReportResponse } from '../types'
-import { compared, splitByDateRange, toRows, type Compared } from './common'
+import { APP_ONLY, compared, splitByDateRange, toRows, type Compared } from './common'
 
 export type NewVsReturningLabel = '신규' | '재방문' | '알 수 없음'
 export type UsersModel = {
@@ -21,6 +21,7 @@ export function buildUsersRequests(r: {
         { name: 'active7DayUsers' },
         { name: 'active28DayUsers' },
       ],
+      dimensionFilter: APP_ONLY,
       orderBys: [{ dimension: { dimensionName: 'date' }, desc: false }],
       // Days with no activity come back as zero rows instead of gaps in the chart.
       keepEmptyRows: true,
@@ -29,6 +30,7 @@ export function buildUsersRequests(r: {
       dateRanges: [r.current, r.previous],
       dimensions: [{ name: 'newVsReturning' }],
       metrics: [{ name: 'activeUsers' }],
+      dimensionFilter: APP_ONLY,
     },
   ]
 }

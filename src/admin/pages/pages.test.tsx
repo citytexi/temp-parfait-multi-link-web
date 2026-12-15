@@ -4,10 +4,12 @@ import userEvent from '@testing-library/user-event'
 import { cloneElement, isValidElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { GaError } from '../ga/errors'
+import { APP_ONLY } from '../ga/reports/common'
 import eventsRes from '../ga/reports/__fixtures__/events.json'
 import totals from '../ga/reports/__fixtures__/overview-totals.json'
 import trend from '../ga/reports/__fixtures__/overview-trend.json'
 import platformTrend from '../ga/reports/__fixtures__/overview-platform-trend.json'
+import appTrend from '../ga/reports/__fixtures__/overview-app-trend.json'
 import screensRes from '../ga/reports/__fixtures__/screens.json'
 import usersNvr from '../ga/reports/__fixtures__/users-new-vs-returning.json'
 import usersTrend from '../ga/reports/__fixtures__/users-trend.json'
@@ -71,7 +73,7 @@ beforeEach(() => {
   h.downloadCsv.mockClear()
   h.client = {
     runReport: vi.fn(async () => ({})),
-    batchRunReports: vi.fn(async () => ({ reports: [totals, trend, platformTrend, screensRes] })),
+    batchRunReports: vi.fn(async () => ({ reports: [totals, trend, platformTrend, screensRes, appTrend] })),
     runRealtimeReport: vi.fn(async () => realtimeTotal),
   }
 })
@@ -94,23 +96,27 @@ describe('OverviewPage', () => {
     expect(h.client.batchRunReports).toHaveBeenCalledTimes(1)
     const [requests] = h.client.batchRunReports.mock.calls[0]
     expect(requests[0].dateRanges).toEqual([ranges.current, ranges.previous])
-    expect(requests).toHaveLength(4)
+    expect(requests).toHaveLength(5)
     expect(requests[2].dimensions).toEqual([{ name: 'date' }, { name: 'platform' }])
     expect(requests[3].dimensions).toEqual([{ name: 'unifiedScreenName' }])
-    expect(h.client.runRealtimeReport).toHaveBeenCalledWith({ metrics: [{ name: 'activeUsers' }] })
+    expect(requests[4].dimensionFilter?.filter.fieldName).toBe('platform')
+    expect(h.client.runRealtimeReport).toHaveBeenCalledWith({ metrics: [{ name: 'activeUsers' }], dimensionFilter: APP_ONLY })
     expect(h.client.runReport).not.toHaveBeenCalled()
   })
 
-  it('draws 전체, Android and iOS lines on the trend chart', async () => {
+  it('draws Android, iOS, Web, 앱 사용자 and 전체 lines on the trend chart', async () => {
     renderPage(<OverviewPage />)
     const chart = await screen.findByRole('img', { name: /날짜별 앱을 쓴 사람/ })
     expect(chart.getAttribute('aria-label')).toContain('Android')
     expect(chart.getAttribute('aria-label')).toContain('iOS')
+    expect(chart.getAttribute('aria-label')).toContain('Web')
     const trendCard = card('날짜별 앱을 쓴 사람')
     expect(within(trendCard).getByText('전체')).toBeInTheDocument()
     expect(within(trendCard).getByText('Android')).toBeInTheDocument()
     expect(within(trendCard).getByText('iOS')).toBeInTheDocument()
-    expect(chart.querySelectorAll('.recharts-line')).toHaveLength(3)
+    expect(within(trendCard).getByText('Web')).toBeInTheDocument()
+    expect(within(trendCard).getByText('앱 사용자')).toBeInTheDocument()
+    expect(chart.querySelectorAll('.recharts-line')).toHaveLength(5)
     expect(chart.querySelector('[tabindex="0"], [role="application"]')).toBeNull()
   })
 
@@ -132,7 +138,7 @@ describe('OverviewPage', () => {
   })
 
   it('shows the empty state on the screens card when there are no screens', async () => {
-    h.client.batchRunReports.mockResolvedValue({ reports: [totals, trend, platformTrend, {}] })
+    h.client.batchRunReports.mockResolvedValue({ reports: [totals, trend, platformTrend, {}, appTrend] })
     renderPage(<OverviewPage />)
     expect(await within(card('많이 본 화면')).findByText('이 기간에는 데이터가 없어요')).toBeInTheDocument()
     expect(within(card('앱을 쓴 사람')).getByText('1,120')).toBeInTheDocument()

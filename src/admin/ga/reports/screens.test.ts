@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import type { RunReportResponse } from '../types'
 import { buildScreensRequest, parseScreens } from './screens'
 import screens from './__fixtures__/screens.json'
@@ -14,6 +15,7 @@ describe('screens', () => {
       dateRanges: [r.current, r.previous],
       dimensions: [{ name: 'unifiedScreenName' }],
       metrics: [{ name: 'screenPageViews' }],
+      dimensionFilter: APP_ONLY,
       orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
       limit: 100,
       metricAggregations: ['TOTAL'],

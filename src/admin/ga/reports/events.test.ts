@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import { buildEventsRequest, parseEvents } from './events'
 import events from './__fixtures__/events.json'
 import res from './__fixtures__/events.json'
@@ -14,6 +15,7 @@ describe('events', () => {
       dateRanges: [r.current, r.previous],
       dimensions: [{ name: 'eventName' }],
       metrics: [{ name: 'eventCount' }, { name: 'totalUsers' }],
+      dimensionFilter: APP_ONLY,
       orderBys: [{ metric: { metricName: 'eventCount' }, desc: true }],
       limit: 100,
     })
