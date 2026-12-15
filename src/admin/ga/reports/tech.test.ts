@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import { buildTechRequests, parseTech } from './tech'
 import platform from './__fixtures__/tech-platform.json'
 import country from './__fixtures__/tech-country.json'
@@ -16,6 +17,7 @@ describe('tech', () => {
       expect(req.orderBys).toEqual([{ metric: { metricName: 'activeUsers' }, desc: true }])
       expect(req.limit).toBe(limit)
       expect(req.metricAggregations).toEqual(['TOTAL'])
+      expect(req.dimensionFilter).toEqual(APP_ONLY)
     }
   })
   it('parses shares with display labels and ratios summing to 1', () => {

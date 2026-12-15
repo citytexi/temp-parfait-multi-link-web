@@ -1,10 +1,10 @@
-export type PresetId = '7d' | '28d' | '90d'
+export type PresetId = '3d' | '7d' | '28d'
 export type Period =
   | { kind: 'preset'; preset: PresetId }
   | { kind: 'custom'; start: string; end: string }
 export type DateRange = { startDate: string; endDate: string }
 
-const PRESET_DAYS: Record<PresetId, number> = { '7d': 7, '28d': 28, '90d': 90 }
+const PRESET_DAYS: Record<PresetId, number> = { '3d': 3, '7d': 7, '28d': 28 }
 const DAY_MS = 86_400_000
 
 const toUtc = (ymd: string): number => {

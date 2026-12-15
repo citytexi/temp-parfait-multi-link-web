@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import { buildUsersRequests, parseUsers } from './users'
 import trend from './__fixtures__/users-trend.json'
 import nvr from './__fixtures__/users-new-vs-returning.json'
@@ -18,6 +19,8 @@ describe('users', () => {
     expect(b.keepEmptyRows).toBeUndefined()
     expect(b.dimensions).toEqual([{ name: 'newVsReturning' }])
     expect(b.metrics).toEqual([{ name: 'activeUsers' }])
+    expect(a.dimensionFilter).toEqual(APP_ONLY)
+    expect(b.dimensionFilter).toEqual(APP_ONLY)
     expect(b.dateRanges).toEqual([r.current, r.previous])
   })
   it('parses trend and new vs returning', () => {

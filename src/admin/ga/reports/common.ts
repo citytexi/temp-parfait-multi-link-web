@@ -1,8 +1,16 @@
 import { computeDelta, type Delta } from '../../lib/format'
-import type { RunReportResponse } from '../types'
+import type { FilterExpression, RunReportResponse } from '../types'
 
 export type Compared = { current: number; previous: number; delta: Delta }
 export type Row = { dims: Record<string, string>; mets: Record<string, number> }
+
+/**
+ * Parfait is an Android and iOS app; the web stream is only the multi-link landing page,
+ * so reports count app use only. Filtered rather than summed: someone on both is one person.
+ */
+export const APP_ONLY: FilterExpression = {
+  filter: { fieldName: 'platform', inListFilter: { values: ['Android', 'iOS'], caseSensitive: false } },
+}
 
 export const CURRENT_RANGE = 'date_range_0'
 export const PREVIOUS_RANGE = 'date_range_1'

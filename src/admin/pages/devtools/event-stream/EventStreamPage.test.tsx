@@ -391,7 +391,7 @@ describe('EventStreamPage', () => {
   it('opens the dictionary on the event', async () => {
     await open()
     fireEvent.click(within(row('purchase_done')).getByRole('button', { name: '사전에서 보기' }))
-    expect(window.location.search).toBe('?menu=event-dictionary&period=7d&event=purchase_done')
+    expect(window.location.search).toBe('?menu=event-dictionary&period=3d&event=purchase_done')
   })
 
   it('defines the menu', () => {

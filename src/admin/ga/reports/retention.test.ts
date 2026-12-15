@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { APP_ONLY } from './common'
 import { buildEngagementRequest, buildRetentionRequest, parseEngagement, parseRetention } from './retention'
 import retention from './__fixtures__/retention.json'
 import engagement from './__fixtures__/engagement.json'
@@ -15,6 +16,7 @@ describe('retention', () => {
     expect(req.dateRanges).toBeUndefined()
     expect(req.dimensions).toEqual([{ name: 'cohort' }, { name: 'cohortNthWeek' }])
     expect(req.metrics).toEqual([{ name: 'cohortActiveUsers' }])
+    expect(req.dimensionFilter).toEqual(APP_ONLY)
     expect(req.cohortSpec?.cohortsRange).toEqual({ granularity: 'WEEKLY', startOffset: 0, endOffset: 4 })
     expect(req.cohortSpec?.cohorts.map((c) => c.dateRange)).toEqual([
       { startDate: '2026-08-30', endDate: '2026-09-05' },
@@ -35,6 +37,7 @@ describe('retention', () => {
     expect(buildEngagementRequest(r)).toEqual({
       dateRanges: [r.current, r.previous],
       metrics: [{ name: 'sessionsPerUser' }, { name: 'userEngagementDuration' }, { name: 'activeUsers' }],
+      dimensionFilter: APP_ONLY,
     })
   })
   it('parses retention ratios with null for weeks not yet elapsed', () => {
